@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yashsaini0756.github.io/amar-cycle-works/sitemap.xml
