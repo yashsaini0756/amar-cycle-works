@@ -127,8 +127,7 @@
       msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
     }
     add("Namaste! I'm Amar Cycle AI. Ask me anything about shop timings, repairs, cycle stock, parts, sizing, or directions.","acw-bot");
-var API_PROXY="https://script.google.com/macros/s/AKfycbzxqBMqjTFI-4l-qGzY013z0Pw49P-LKL2ARX431JmU1EIqvEJh9FIHgXEmJPlYZCGc1w/exec";
-    var history=[];
+var API_PROXY="https://script.google.com/macros/s/AKfycbxWwBk-QTsVJ2cKJi8YaklMQtdB4co7L1Bw1w4IR7V1L6ZGCOpyCcCEqEmKxUZS750Ugg/exec";    var history=[];
     function ask(q){
       if(!q)return;
       add(q,"acw-usr");
