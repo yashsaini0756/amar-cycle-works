@@ -162,22 +162,34 @@ var API_PROXY="https://script.google.com/macros/s/AKfycbxWwBk-QTsVJ2cKJi8YaklMQt
     var footer=document.querySelector("footer");
     if(!footer||!footer.parentNode)return;
     var base=location.pathname.indexOf("/pages/")>-1?"../":"./";
+    var p=location.pathname.toLowerCase();
 
-    if(location.pathname.indexOf("/pages/")>-1||location.pathname.indexOf("browse.html")>-1){
-      fetch(base+"gallery.html").then(function(r){return r.text();}).then(function(html){
-        var doc=new DOMParser().parseFromString(html,"text/html");
-        var imgs=doc.querySelectorAll(".g-card img");
-        if(!imgs.length)return;
-        var pick=imgs[location.pathname.length%imgs.length];
-        var main=document.querySelector("main");
-        if(main&&!document.getElementById("acw-page-photo")){
-          var box=document.createElement("div");
-          box.id="acw-page-photo";
-          box.style.cssText="max-width:1120px;margin:18px auto;padding:0 20px;";
-          box.innerHTML='<div style="border-radius:18px;overflow:hidden;border:1px solid #e3e6dc;background:#fff;box-shadow:0 8px 24px rgba(15,41,30,.08)"><img src="'+pick.src+'" alt="'+(pick.alt||"Amar Cycle Works Jaipur")+'" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;display:block"><div style="padding:10px 14px;font-size:12.5px;color:#49564f"><strong>Amar Cycle Works</strong> · 25 (B) near New Saini Flour Mills &amp; Ganesh Ji Mandir, Barkat Nagar, Tonk Phatak, Jaipur · <a href="'+base+'gallery.html" style="color:#1B4332;font-weight:700">View Full Gallery</a></div></div>';
-          main.insertBefore(box,main.firstChild);
+    var TOPIC_IMGS=[
+      {m:["puncture","tube","tyre","tire"],u:"https://d3dbysmy5y25ht.cloudfront.net/adventures_blog/blog/1628758558/1628760628_content.jpeg",a:"Bicycle puncture and tube repair service at Amar Cycle Works, Tonk Phatak, Jaipur",t:"Fast Puncture, Tube & Tyre Repair"},
+      {m:["brake","wheel","spoke"],u:"https://www.ibombo.eu/wp-content/uploads/2023/10/bicycle_brakes_regulation-1.jpg",a:"Cycle brake adjustment and wheel alignment by Amar Cycle Works mechanic in Jaipur",t:"Precision Brake & Wheel Service"},
+      {m:["kid","school","teen","trainer"],u:"https://media.polygonbikes.com/wp-content/uploads/2025/07/16104724/Kids-bike-adventure-helps-kids-to-keep-active-and-have-fun.jpg",a:"Kids and school bicycles sized right at Amar Cycle Works, Barkat Nagar, Jaipur",t:"Kids', School & Teen Cycles"},
+      {m:["mountain","mtb","sport"],u:"https://dma.canyon.com/image/upload/f_auto/q_auto/2026_ACT_Lux-Trail_x_Action_shoot_4405_ALL_28_o4o7ez",a:"Mountain and geared MTB bicycles at Amar Cycle Works Jaipur",t:"Mountain Bikes (MTB) & Gear Cycles"},
+      {m:["road","hybrid"],u:"https://media.polygonbikes.com/wp-content/uploads/2025/06/12103148/Cyclist-using-a-gravel-bike-on-asphalt.jpg",a:"Road and hybrid bicycles tuned for Jaipur roads at Amar Cycle Works",t:"Road & Hybrid Bicycles"},
+      {m:["pedal","crank","chain","gear","saddle","used","second"],u:"https://media.wd40.in/app/uploads/2021/06/01102852/WD40-BIKE_240714_0349.jpg.webp",a:"Bicycle chain, gear, and drivetrain maintenance at Amar Cycle Works Jaipur",t:"Drivetrain, Gear & Full Servicing"}
+    ];
+    var FALLBACK={u:"https://www.canyon.com/on/demandware.static/-/Library-Sites-canyon-shared/default/dw199de7fa/images/blog/commuting-by-bike-main.jpg",a:"Daily commuter cycles and repair services at Amar Cycle Works, Tonk Phatak, Jaipur",t:"Cycles, Parts & Honest Repairs"};
+
+    if(p.indexOf("/pages/")>-1||p.indexOf("browse.html")>-1||p.indexOf("contact.html")>-1){
+      var picked=FALLBACK;
+      for(var i=0;i<TOPIC_IMGS.length;i++){
+        for(var j=0;j<TOPIC_IMGS[i].m.length;j++){
+          if(p.indexOf(TOPIC_IMGS[i].m[j])>-1){picked=TOPIC_IMGS[i];break;}
         }
-      }).catch(function(){});
+        if(picked!==FALLBACK)break;
+      }
+      var main=document.querySelector("main");
+      if(main&&!document.getElementById("acw-page-photo")){
+        var box=document.createElement("div");
+        box.id="acw-page-photo";
+        box.style.cssText="max-width:1120px;margin:20px auto;padding:0 20px;";
+        box.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:center;background:#fff;border:1px solid #e3e6dc;border-radius:20px;padding:14px;box-shadow:0 10px 28px rgba(15,41,30,.08)"><img src="'+picked.u+'" alt="'+picked.a+'" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block"><div style="padding:6px 8px"><div style="font-size:11.5px;font-weight:700;color:#1B4332;text-transform:uppercase;letter-spacing:.08em">Amar Cycle Works · Tonk Phatak, Jaipur</div><h2 style="margin:6px 0 8px;font-size:21px;color:#0F291E">'+picked.t+'</h2><p style="margin:0 0 12px;font-size:13.5px;color:#49564f;line-height:1.5">25 (B) Amar Cycle Works, near New Saini Flour Mills &amp; Ganesh Ji Mandir, Kishan Marg, Barkat Nagar, Jaipur 302015</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="tel:09782707474" style="background:#1B4332;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none">Call 097827 07474</a><a href="'+base+'gallery.html" style="background:#E8F1E6;color:#1B4332;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none">Workshop Gallery</a></div></div></div>';
+        main.insertBefore(box,main.firstChild);
+      }
     }
 
     var REVIEWS=[
