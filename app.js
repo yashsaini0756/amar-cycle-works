@@ -127,14 +127,29 @@
       msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
     }
     add("Namaste! I'm Amar Cycle AI. Ask me anything about shop timings, repairs, cycle stock, parts, sizing, or directions.","acw-bot");
+var API_PROXY="https://script.google.com/macros/s/AKfycbzxqBMqjTFI-4l-qGzY013z0Pw49P-LKL2ARX431JmU1EIqvEJh9FIHgXEmJPlYZCGc1w/exec";
+    var history=[];
     function ask(q){
-      if(!q)return;add(q,"acw-usr");
-      var l=q.toLowerCase(),best=null,bs=0;
-      KB.forEach(function(it){var s=0;it.k.forEach(function(w){if(l.indexOf(w)>-1)s++;});if(s>bs){bs=s;best=it;}});
-      if(best){add(best.a,"acw-bot",{map:!!best.map});}
-      else{add("Great question! For specific details on \""+q+"\", call "+S.phone+" or send it to "+S.email+" below.","acw-bot",{mailQ:q});}
-    }
-    document.getElementById("acw-launcher").onclick=function(){win.style.display=win.style.display==="flex"?"none":"flex";};
+      if(!q)return;
+      add(q,"acw-usr");
+      var typing=add("Thinking...","acw-bot");
+      fetch(API_PROXY,{method:"POST",body:JSON.stringify({message:q,history:history})})
+        .then(function(r){return r.json();})
+        .then(function(data){
+          if(typing&&typing.parentNode)typing.parentNode.removeChild(typing);
+          var reply=(data&&data.reply)?data.reply:"Sorry, call "+S.phone+" for help.";
+          add(reply,"acw-bot",{map:reply.indexOf("maps.app.goo.gl")>-1});
+          if(data&&data.reply){
+            history.push({role:"user",parts:[{text:q}]});
+            history.push({role:"model",parts:[{text:reply}]});
+            if(history.length>8)history=history.slice(-8);
+          }
+        })
+        .catch(function(){
+          if(typing&&typing.parentNode)typing.parentNode.removeChild(typing);
+          add("Visit Amar Cycle Works at "+S.addr+". Call "+S.phone+".","acw-bot",{map:true});
+        });
+    }    document.getElementById("acw-launcher").onclick=function(){win.style.display=win.style.display==="flex"?"none":"flex";};
     document.getElementById("acw-close").onclick=function(){win.style.display="none";};
     document.getElementById("acw-form").onsubmit=function(e){e.preventDefault();var v=inp.value.trim();inp.value="";ask(v);};
     document.querySelectorAll(".acw-chip").forEach(function(b){b.onclick=function(){ask(b.getAttribute("data-q"));};});
