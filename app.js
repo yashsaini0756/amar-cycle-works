@@ -71,10 +71,10 @@
     root.id="acw-chat-root";
     root.innerHTML='<div id="acw-win"><div id="acw-head"><div><strong style="font-size:14px">Amar Cycle AI</strong><div style="font-size:11px;color:#a7f3d0">Tonk Phatak, Jaipur · Instant Answers</div></div><button id="acw-close" type="button" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1">&times;</button></div><div id="acw-msgs"></div><div id="acw-chips"><button type="button" class="acw-chip" data-q="timings">Hours</button><button type="button" class="acw-chip" data-q="address">Location</button><button type="button" class="acw-chip" data-q="repairs">Repairs</button><button type="button" class="acw-chip" data-q="cycles">Cycles</button><button type="button" class="acw-chip" data-q="parts">Parts</button><button type="button" class="acw-chip" data-q="contact">Contact</button></div><form id="acw-form"><input id="acw-in" type="text" placeholder="Ask anything about cycles or repairs..." autocomplete="off" /><button id="acw-send" type="submit">Send</button></form></div><button id="acw-launcher" type="button"><span id="acw-dot"></span> Ask Amar AI</button>';
     document.body.appendChild(root);
-    var S={phone:"097827 07474",email:"yashsaini0756@gmail.com",addr:"Kishan Marg, Vinoba Basti, Barh Anaj Nagar, Tonk Phatak, Jaipur, Rajasthan 302015"};
+    var S={phone:"097827 07474",email:"yashsaini0756@gmail.com",addr:"25 (B) Amar Cycle Works, near New Saini Flour Mills (\u0928\u094d\u092f\u0942 \u0938\u0948\u0928\u0940 \u092b\u094d\u0932\u094b\u0930 \u092e\u093f\u0932\u094d\u0938), Barkat Nagar, Tonk Phatak, Jaipur, Rajasthan 302015",mapUrl:"https://maps.app.goo.gl/t3pBfyutsGGJK7Y38"};
     var KB=[
       {k:["time","timing","timings","open","close","closed","hour","hours","sunday","monday","saturday","kab","khulta","khulti","band","baje"],a:"We are open Monday to Saturday, 10:00 AM–8:00 PM (Sunday closed; call "+S.phone+" to confirm holiday hours)."},
-      {k:["where","address","location","map","maps","direction","directions","tonk","phatak","jaipur","kishan","kaha","kahan","shop"],a:"Visit Amar Cycle Works at "+S.addr+"."},
+      {k:["where","address","location","map","maps","direction","directions","tonk","phatak","jaipur","kishan","kaha","kahan","shop"],a:"Visit Amar Cycle Works at "+S.addr+".,map:true},
       {k:["puncture","tube","tyre","tire","prevent","flat","air","pressure","hawa"],a:"We do quick Puncture Repair, Tube Replacement, and Tyre Replacement, and can check rim/tyre condition to prevent repeat flats. Visit Mon–Sat 10 AM–8 PM or call "+S.phone+"."},
       {k:["brake","brakes","wheel","spoke","truing","pedal","crank","saddle","seat","chain","gear","repair","repairs","service","fix","workshop","theek","kharab","banana"],a:"Our workshop handles Puncture Repair, Tube/Tyre Replacement, Brake Adjustment & Repair, Wheel Truing, Spoke Repair, Pedal/Crank Repair, and Saddle Adjustment. Inspection before estimate—call "+S.phone+"!"},
       {k:["price","cost","rate","rates","charge","charges","estimate","kitna","paisa","paise","rupees","budget"],a:"Repairs follow inspection before estimate so you know the exact cost upfront. For current cycle or part prices, call "+S.phone+" or email "+S.email+"."},
@@ -85,7 +85,7 @@
       {k:["hi","hello","hey","namaste","hlo","helo","thanks","thank","ok","good"],a:"Namaste! Welcome to Amar Cycle Works (Tonk Phatak, Jaipur). Ask me anything about cycles, repairs, parts, timings, or our location!"}
     ];
     var win=document.getElementById("acw-win"),msgs=document.getElementById("acw-msgs"),inp=document.getElementById("acw-in");
-    function add(txt,cls,mailQ){
+    function add(txt,cls,mailQ,showMap){
       var d=document.createElement("div");d.className=cls;d.textContent=txt;
       if(mailQ){
         var a=document.createElement("a");a.className="acw-link";
@@ -93,6 +93,7 @@
         a.textContent="Send this question via Email";
         d.appendChild(document.createElement("br"));d.appendChild(a);
       }
+     if(showMap){var m=document.createElement("a");m.className="acw-link";m.href=S.mapUrl;m.target="_blank";m.rel="noopener noreferrer";m.textContent="Open in Google Maps";d.appendChild(document.createElement("br"));d.appendChild(m);}
       msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
     }
     add("Namaste! I'm Amar Cycle AI. Ask me anything about shop timings, repairs, cycle stock, parts, sizing, or directions.","acw-bot");
@@ -100,7 +101,7 @@
       if(!q)return;add(q,"acw-usr");
       var l=q.toLowerCase(),best=null,bs=0;
       KB.forEach(function(it){var s=0;it.k.forEach(function(w){if(l.indexOf(w)>-1)s++;});if(s>bs){bs=s;best=it;}});
-      if(best){add(best.a,"acw-bot");}
+      if(best){add(best.a,"acw-bot",null,best.map);}
       else{add("Great question! For specific details on \""+q+"\", call "+S.phone+" (Mon–Sat, 10 AM–8 PM) or send it to "+S.email+" below.","acw-bot",q);}
     }
     document.getElementById("acw-launcher").onclick=function(){win.style.display=win.style.display==="flex"?"none":"flex";};
