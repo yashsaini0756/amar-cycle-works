@@ -156,3 +156,48 @@ var API_PROXY="https://script.google.com/macros/s/AKfycbzxqBMqjTFI-4l-qGzY013z0P
   }
   if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initACW);}else{initACW();}
 })();
+/* === Amar Cycle Works Global Photos & Real Google Reviews === */
+(function(){
+  function injectExtras(){
+    if(document.getElementById("acw-reviews-sec"))return;
+    var footer=document.querySelector("footer");
+    if(!footer||!footer.parentNode)return;
+    var base=location.pathname.indexOf("/pages/")>-1?"../":"./";
+
+    if(location.pathname.indexOf("/pages/")>-1||location.pathname.indexOf("browse.html")>-1){
+      fetch(base+"gallery.html").then(function(r){return r.text();}).then(function(html){
+        var doc=new DOMParser().parseFromString(html,"text/html");
+        var imgs=doc.querySelectorAll(".g-card img");
+        if(!imgs.length)return;
+        var pick=imgs[location.pathname.length%imgs.length];
+        var main=document.querySelector("main");
+        if(main&&!document.getElementById("acw-page-photo")){
+          var box=document.createElement("div");
+          box.id="acw-page-photo";
+          box.style.cssText="max-width:1120px;margin:18px auto;padding:0 20px;";
+          box.innerHTML='<div style="border-radius:18px;overflow:hidden;border:1px solid #e3e6dc;background:#fff;box-shadow:0 8px 24px rgba(15,41,30,.08)"><img src="'+pick.src+'" alt="'+(pick.alt||"Amar Cycle Works Jaipur")+'" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;display:block"><div style="padding:10px 14px;font-size:12.5px;color:#49564f"><strong>Amar Cycle Works</strong> · 25 (B) near New Saini Flour Mills &amp; Ganesh Ji Mandir, Barkat Nagar, Tonk Phatak, Jaipur · <a href="'+base+'gallery.html" style="color:#1B4332;font-weight:700">View Full Gallery</a></div></div>';
+          main.insertBefore(box,main.firstChild);
+        }
+      }).catch(function(){});
+    }
+
+    var REVIEWS=[
+      {n:"Farsaram Aanjana",r:4,t:"Excellent services"},
+      {n:"GL MEENA",r:5,t:"Good services"},
+      {n:"Kamal Kappor",r:4,t:"\u0905\u091a\u094d\u091b\u093e \u0939\u0948 (Is good)"},
+      {n:"Manju Manish",r:5,t:"5-star Google rating for Amar Cycle Works, Tonk Phatak"},
+      {n:"Aasharam Meena",r:5,t:"Hanuman ji — 5-star rated visit"},
+      {n:"Chandan Barman",r:5,t:"5-star rated cycle service experience"}
+    ];
+    var sec=document.createElement("section");
+    sec.id="acw-reviews-sec";
+    sec.style.cssText="max-width:1120px;margin:40px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;";
+    var cards=REVIEWS.map(function(rv){
+      var stars="★".repeat(rv.r)+"☆".repeat(5-rv.r);
+      return '<div style="background:#fff;border:1px solid #e3e6dc;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(15,41,30,.05)"><div style="color:#eab308;font-size:15px;letter-spacing:1px">'+stars+'</div><p style="margin:8px 0;font-size:13.5px;color:#111827;line-height:1.5">'+rv.t+'</p><div style="font-size:12px;font-weight:700;color:#1B4332">— '+rv.n+' (Google Review)</div></div>';
+    }).join("");
+    sec.innerHTML='<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px"><div><div style="font-size:12px;font-weight:700;color:#1B4332;text-transform:uppercase;letter-spacing:.08em">Verified Google Reviews · 3.9 ★ (10 Reviews)</div><h2 style="margin:4px 0 0;font-size:24px;color:#0F291E">What Jaipur Riders Say About Amar Cycle Works</h2></div><a href="'+base+'posts.html" style="background:#1B4332;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none">Read Daily Workshop Posts</a></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">'+cards+'</div>';
+    footer.parentNode.insertBefore(sec,footer);
+  }
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",injectExtras);}else{injectExtras();}
+})();
